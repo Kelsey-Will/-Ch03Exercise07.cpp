@@ -1,0 +1,37 @@
+#include <iostream>
+#include <iomanip>
+#include <locale>
+
+using namespace std;
+
+int main() {
+    double netBalance = 0.0;
+    double payment = 0.0;
+    int d1 = 0;
+    int d2 = 0;
+    double interestRate = 0.0;
+
+    cout << "Enter net balance: ";
+    cin >> netBalance;
+
+    cout << "Enter payment: ";
+    cin >> payment;
+
+    cout << "Enter number of days in the billing cycle (d1): ";
+    cin >> d1;
+
+    cout << "Enter number of days payment is made before the billing cycle (d2): ";
+    cin >> d2;
+
+    cout << "Enter monthly interest rate (for example 0.0152): ";
+    cin >> interestRate;
+
+    if (d1 <= 0) {
+        cout << "Error: d1 must be greater than 0" << endl;
+        return 1;
+    }
+
+    double averageDailyBalance = (netBalance * d1 - payment * d2) / static_cast<double>(d1);
+    double interest = averageDailyBalance * interestRate;
+
+    cout << fixed << setpre
